@@ -1,0 +1,32 @@
+{
+	"ulid": "01JXGRQQT6HWYGAYEX5ZEB55BM",
+	"minTime": 1749642992336,
+	"maxTime": 1749664800000,
+	"stats": {
+		"numSamples": 2167570,
+		"numSeries": 3302,
+		"numChunks": 21050
+	},
+	"compaction": {
+		"level": 3,
+		"sources": [
+			"01JXFR33WZAPGSP57CQWDDSGRX",
+			"01JXFR347HW4HSF99PCJDJCQZE",
+			"01JXFZ0AG5E1H7E4AK1ZQT0FY4",
+			"01JXG5TRRM26ARMQJ2PZJP47SX"
+		],
+		"parents": [
+			{
+				"ulid": "01JXFR33WZAPGSP57CQWDDSGRX",
+				"minTime": 1749642992336,
+				"maxTime": 1749643200000
+			},
+			{
+				"ulid": "01JXGRQPVGW03BNQ8493XHXZDJ",
+				"minTime": 1749643202336,
+				"maxTime": 1749664800000
+			}
+		]
+	},
+	"version": 1
+}

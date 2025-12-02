@@ -1,0 +1,88 @@
+server:
+  port: 1122
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 50
+    #    max-connections: 8000
+    accept-count: 20000
+
+spring:
+  hikari:
+    maximum-pool-size: 20  # Số lượng tối đa kết nối
+    minimum-idle: 5        # Số lượng kết nối tối thiểu trong pool
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.zaxxer.hikari.HikariDataSource
+  jpa:
+    database: mysql
+    show-sql: true
+    hibernate:
+      ddl-auto: none  # Không tự động tạo/ cập nhật bảng thay vì update
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
+      password: ${REDIS_PASSWORD}
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 5
+          min-idle: 5
+      connect-timeout: 30000
+
+  threads:
+    virtual:
+      enabled: true
+
+resilience4j:
+  ratelimiter:
+    instances:
+      default:
+        limitForPeriod: 2
+        limitRefreshPeriod: 10s
+        timeoutDuration: 0s
+        registerHealthIndicator: true
+        eventConsumerBufferSize: 100
+
+management:
+  otlp:
+    metrics:
+      export:
+        url: http://otel-collector:4318/v1/metrics
+        step: 10s
+  endpoints:
+    web:
+      exposure:
+        include:
+          - '*'
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      enabled: true
+
+otel:
+  exporter:
+    otlp:
+      traces:
+        enabled: false
+      endpoint: http://otel-collector:4317
+      protocol: grpc
+  springboot:
+    resource:
+      attributes:
+        service.name: banvetau
+        service.namespace: banvetau
+
+redisson:
+  address: redis://${REDIS_HOST}:${REDIS_PORT}
+  password: ${REDIS_PASSWORD}
